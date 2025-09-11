@@ -1,0 +1,21 @@
+<template>
+    <lightning-card title="Product Scanner">
+        <div class="slds-p-around_medium">
+            <video style="width:100%;border:1px solid #ccc;" autoplay></video>
+        </div>
+
+        <h3 class="slds-text-heading_small slds-m-top_medium">Cart Items</h3>
+
+        <template if:true={cartItems}>
+            <lightning-datatable
+                key-field="Id"
+                data={cartItems}
+                columns={columns}
+                hide-checkbox-column="true">
+            </lightning-datatable>
+        </template>
+        <template if:false={cartItems}>
+            <p class="slds-p-around_small">No items scanned yet.</p>
+        </template>
+    </lightning-card>
+</template>
